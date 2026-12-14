@@ -99,5 +99,11 @@
 
 \setlength{\parindent}{0pt}
 \linespread{1.02}
+% Sin guionado: una palabra partida al final de línea puede ocultar una keyword
+% a un ATS. El texto sigue justificado.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% Sin guionado, una línea muy justa puede desbordar; esto le da margen al justificador.
+\emergencystretch=2em
 \AtBeginDocument{\fontsize{10}{12.5}\selectfont}
 \pagestyle{empty}

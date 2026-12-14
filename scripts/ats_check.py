@@ -24,6 +24,22 @@ def normalize(text: str) -> str:
     return text
 
 
+def _search_texts(text: str) -> list[str]:
+    """Normaliza el texto y añade variantes sin el corte de línea.
+
+    pdftotext parte una palabra al final de línea como «men-\\nsuales». El texto
+    original no encuentra «mensuales»; las variantes unen el guion con la palabra
+    siguiente, con y sin guion, para no dar un falso negativo.
+    """
+    variants = [normalize(text)]
+    for replacement in ("", "-"):
+        joined = text.replace("-\r\n", replacement).replace("-\n", replacement)
+        normalized = normalize(joined)
+        if normalized not in variants:
+            variants.append(normalized)
+    return variants
+
+
 def check_order(text: str, sections: list[str]) -> tuple[bool, list[str]]:
     """Comprueba que los títulos de sección aparezcan, cada uno en su línea, en el orden dado.
 
@@ -48,13 +64,13 @@ def check_order(text: str, sections: list[str]) -> tuple[bool, list[str]]:
 
 def check_text(text: str, keywords: list[str], sections: list[str] | None = None) -> dict:
     """Comprueba el texto extraído: caracteres, keywords presentes y, si se pasan, el orden."""
-    normalized_text = normalize(text)
+    search_texts = _search_texts(text)
     found_keywords: list[str] = []
     missing_keywords: list[str] = []
     for keyword in keywords:
         normalized_keyword = normalize(keyword)
         pattern = r"(?<![0-9a-z])" + re.escape(normalized_keyword) + r"(?![0-9a-z])"
-        if re.search(pattern, normalized_text):
+        if any(re.search(pattern, candidate) for candidate in search_texts):
             found_keywords.append(keyword)
         else:
             missing_keywords.append(keyword)
