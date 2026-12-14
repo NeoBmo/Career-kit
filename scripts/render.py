@@ -36,8 +36,18 @@ _TEXT_ESCAPES = {
     "^": r"\textasciicircum{}",
 }
 
-# Dentro del primer argumento de \href sólo `%` y `#` rompen la compilación.
-_URL_ESCAPES = {"%": r"\%", "#": r"\#"}
+# Dentro del primer argumento de \href estos caracteres rompen LaTeX o cambian
+# el destino. Las llaves se codifican como %7B/%7D: un URI no las admite crudas y
+# `\}` deja una barra invertida en el enlace.
+_URL_ESCAPES = {
+    "%": r"\%",
+    "#": r"\#",
+    "{": r"\%7B",
+    "}": r"\%7D",
+    "\\": r"\%5C",
+    " ": r"\%20",
+    "~": r"\%7E",
+}
 
 
 def escape(value: str) -> str:
