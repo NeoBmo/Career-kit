@@ -18,7 +18,9 @@ PAGES_RE = re.compile(r"Output written on .*? \((\d+) pages?[,)]")
 
 def pages_from_log(text: str) -> int | None:
     """Devuelve el número de páginas del log, o None si no encuentra la línea."""
-    match = PAGES_RE.search(text)
+    # XeLaTeX parte las líneas del log a 79 caracteres, incluso dentro de una palabra:
+    # con un nombre de archivo largo, «(3 pages)» queda en dos líneas.
+    match = PAGES_RE.search(text.replace("\n", ""))
     return int(match.group(1)) if match else None
 
 
