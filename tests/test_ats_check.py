@@ -32,6 +32,18 @@ class AtsCheckTests(unittest.TestCase):
         result = ats_check.check_text("uso Next.js y React", ["Next.js"])
         self.assertIn("Next.js", result["found_keywords"])
 
+    def test_keyword_split_by_hyphen_at_line_break_is_found(self) -> None:
+        result = ats_check.check_text("Metas men-\nsuales y ventas", ["mensuales"])
+        self.assertEqual(result["missing_keywords"], [])
+
+    def test_hyphenated_keyword_split_at_line_break_is_found(self) -> None:
+        result = ats_check.check_text("Equipo de post-\nventa", ["post-venta"])
+        self.assertEqual(result["missing_keywords"], [])
+
+    def test_hyphen_join_does_not_hide_a_missing_keyword(self) -> None:
+        result = ats_check.check_text("Metas mensuales", ["anuales"])
+        self.assertIn("anuales", result["missing_keywords"])
+
     def test_csharp_matches(self) -> None:
         result = ats_check.check_text("C# y .NET", ["C#"])
         self.assertIn("C#", result["found_keywords"])

@@ -45,11 +45,23 @@ class RenderVariantTests(unittest.TestCase):
         tex = render_variant(cv, "es", "software-developer")
         self.assertIn(r"\href{mailto:alex_rivera@example.com}{alex\_rivera@example.com}", tex)
 
-    def test_url_escapes_only_percent_and_hash(self) -> None:
+    def test_url_escapes_special_characters(self) -> None:
         cv = minimal_cv()
         cv["more"]["url"] = "https://example.com/a_b?x=1%20#top"
         tex = render_variant(cv, "es", "software-developer")
         self.assertIn(r"\href{https://example.com/a_b?x=1\%20\#top}{example.com}", tex)
+
+    def test_url_with_braces_is_percent_encoded(self) -> None:
+        cv = minimal_cv()
+        cv["more"]["url"] = "https://example.com/}"
+        tex = render_variant(cv, "es", "software-developer")
+        self.assertIn(r"\href{https://example.com/\%7D}{example.com}", tex)
+
+    def test_url_with_tilde_and_space_is_percent_encoded(self) -> None:
+        cv = minimal_cv()
+        cv["more"]["url"] = "https://example.com/~ana perez"
+        tex = render_variant(cv, "es", "software-developer")
+        self.assertIn(r"\href{https://example.com/\%7Eana\%20perez}{example.com}", tex)
 
     def test_null_end_is_present_label(self) -> None:
         tex = render_variant(minimal_cv(), "es", "software-developer")

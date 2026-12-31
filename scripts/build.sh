@@ -49,6 +49,8 @@ else
   exit 1
 fi
 
+PY="$(find_python)"
+
 run_xelatex () {
   local tex="$1"
   local args=(xelatex -interaction=nonstopmode -halt-on-error -output-directory="$OUT_DIR" "$tex")
@@ -73,7 +75,6 @@ if [[ "$TARGET" == *.tex ]]; then
   [ -f "$TARGET" ] || { echo "Error: no existe $TARGET" >&2; exit 1; }
   TEX_FILES="$TARGET"
 else
-  PY="$(find_python)"
   echo "==> Renderizando $PERSON_DIR en $TEX_DIR"
   # Se compilan sólo los .tex que acaba de escribir render (no restos de variantes viejas).
   # tr quita el \r que añade Python en Windows al final de cada línea.
@@ -90,4 +91,8 @@ while IFS= read -r tex; do
     exit 1
   fi
   echo "    OK -> $OUT_DIR/$name.pdf"
+  pages="$("$PY" -m scripts.page_count "$OUT_DIR/$name.buildlog" 2>/dev/null || true)"
+  if [ -n "$pages" ] && [ "$pages" -gt 2 ]; then
+    echo "    Aviso: el PDF tiene $pages páginas; revisa si puedes dejarlo en 1 o 2." >&2
+  fi
 done <<< "$TEX_FILES"
