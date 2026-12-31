@@ -1,76 +1,107 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Career Kit, una fuente, muchas variantes de CV: una hoja fuente a la izquierda se ramifica en cuatro hojas de CV, rotuladas es · software, es · frontend, es · react y en · software.">
+  <img src="assets/banner.svg" width="100%" alt="Career Kit. A la izquierda, una vacante de Frontend; a la derecha, una hoja de vida con la experiencia en React arriba. La vacante cambia a Datos y, en la misma hoja, la experiencia en SQL sube al primer lugar.">
 </p>
 
 # Career Kit
 
-**Escribe tu hoja de vida una sola vez y saca de ahí un PDF por idioma y por perfil.**
+**Tu historia es una. Lo que cada vacante necesita leer primero, no.**
 
-Career Kit es gratis, de código abierto, está en español y lo hizo un colombiano para
-personas en Colombia. Tu hoja de vida vive en un archivo, `content/<persona>/cv.json`;
-de ahí salen los PDF y se comprueba que un ATS (el sistema que filtra hojas de vida)
-pueda leerlos. No es un editor visual: hay un solo diseño y los datos se escriben en
-JSON.
+Career Kit guarda tu hoja de vida en un solo archivo y de ahí saca un PDF por idioma y
+por perfil. Si le das una vacante, pone delante la experiencia que tiene que ver con
+ella. Es gratis, de código abierto y está en español.
 
-Estado al 2026-11-24: primera versión pública. Compila en tu equipo con Docker y en
-GitHub Actions, que deja los PDF para descargar. Todavía no lo han probado personas
-que no programan: si te trabas en algún paso, [cuéntalo en un issue](https://github.com/NeoBmo/Career-kit/issues) y lo
-arreglamos.
+<p align="center">
+  <img src="assets/preview-es.png" width="560" alt="Primera página de la hoja de vida de ejemplo: nombre y cargo, y las secciones Perfil, Experiencia, Habilidades y Educación en una sola columna">
+</p>
 
-![Primera página del CV de ejemplo: encabezado con nombre y cargo, y las secciones Perfil, Experiencia, Habilidades y Educación en una sola columna](assets/preview-es.png)
+*La hoja de vida de Alex Rivera, una persona ficticia. Es un PDF real, hecho con los
+datos de [`content/example`](content/example/cv.json).*
 
-*Primera página del PDF `es/software-developer` de Alex Rivera, la persona ficticia de
-`content/example`.*
+## Por qué existe
 
-## Hazla sin instalar nada
+Lo hice para mí. Quería una hoja de vida que partiera de mi perfil y se adaptara a cada
+propuesta de trabajo, sin rehacer el diseño a mano cada vez.
 
-Todo corre en GitHub, desde el navegador. La [guía paso a paso](docs/guia.md) está
-escrita para quien no programa.
+Después quise compartirlo y apareció otro problema: para usarlo hay que saber qué es
+GitHub. Quien busca trabajo no tiene por qué aprender eso. Por eso el proyecto sigue.
 
-0. [Crea tu cuenta de GitHub](docs/guia.md#paso-0-crea-tu-cuenta-de-github), si no la tienes.
-1. [Crea tu copia **privada**](docs/guia.md#paso-1-crea-tu-copia-privada) desde la plantilla.
-2. [Copia `content/example` y edita tu `cv.json`](docs/guia.md#paso-2-crea-tu-carpeta-y-edita-tu-cvjson) en el navegador.
-3. [Descarga tus PDF](docs/guia.md#paso-3-descarga-tus-pdf) de la pestaña «Actions».
+## Cómo funciona
 
-## En tu equipo
+1. Escribes tus datos una vez, en `cv.json`.
+2. Career Kit los revisa y te dice qué campo falta o está mal.
+3. LaTeX, un sistema para componer documentos, los convierte en PDF.
+4. Un programa lee ese PDF como lo haría un ATS, el filtro automático que usan algunas
+   empresas, y avisa si alguna palabra clave no se puede leer.
 
-Requisitos:
+Con una vacante hay un paso más: compara lo que pide con lo que ya escribiste, cambia el
+orden y añade al resumen lo que coincide. También puede dejar fuera experiencias sin
+relación; cuando lo hace, te dice cuáles.
 
-- Python 3. Los scripts no tienen dependencias externas.
-- Docker, o XeLaTeX instalado. Con XeLaTeX local se usa ese; si no hay, `build.sh`
-  compila dentro de la imagen de TeX Live fijada en `scripts/texlive-image.txt`, sin
-  red (la imagen se descarga la primera vez).
-- `pdftotext` (poppler-utils), sólo para la comprobación ATS.
+## Decisiones que tomé
 
-Los comandos se lanzan desde la raíz del repo y con `-m`. En macOS y Linux escribe
-`python3` donde aquí dice `py`.
+**Los datos y el diseño no se mezclan.** Corregir una fecha en `cv.json` la corrige en
+todas las versiones.
 
-| Comando | Qué hace |
+**La IA es opcional y no puede añadir empleos.** Responde con el orden de experiencias
+que ya existen; si señala una que no está, la respuesta se descarta. Sí redacta el
+resumen, y por eso hay que leerlo antes de enviarlo.
+
+**Tus datos de contacto no van a la IA.** Antes de enviar algo te muestra un aviso y pide
+permiso. Si dices que no, la adaptación se hace en tu equipo.
+
+**Un PDF bonito que nadie puede leer no sirve.** Por eso cada cambio en GitHub vuelve a
+crear los PDF de ejemplo y comprueba su texto.
+
+## En qué va
+
+Actualizado el 2026-12-31.
+
+| Etapa | Estado | Qué hace |
+|---|---|---|
+| **1. Crear** | Funciona | Una fuente, varios PDF, comprobación ATS y adaptación a una vacante |
+| **2. Buscar** | Planificada, sin código | Reúne vacantes de portales que lo permiten, explica cuánto encajan conmigo y las deja en Notion. Prepara la hoja de vida y la carta; yo reviso y me postulo |
+| **3. Compartir** | Planificada, sin código | Una página donde cualquiera llena un formulario y descarga su PDF, sin GitHub y sin crear una cuenta |
+
+El orden es a propósito: primero tiene que servirme a mí. Los planes están escritos por
+tareas: [buscar](specs/002-job-finder/spec.md) y [compartir](specs/003-public-form/spec.md).
+
+**Qué no prometo.** Que consigas trabajo, ni que pases todos los filtros. La comprobación
+dice si el texto se puede leer; cada empresa usa un sistema distinto.
+
+## Pruébalo
+
+**Desde el navegador, sin instalar nada.** La [guía paso a paso](docs/guia.md) está
+escrita para quien no programa. Necesitas una cuenta de GitHub.
+
+> [!WARNING]
+> Tu copia tiene que ser **privada**. Una hoja de vida lleva tu teléfono y tu correo, y
+> en una copia pública los puede ver cualquiera.
+
+### En tu equipo
+
+Necesitas Python 3 y Docker, o XeLaTeX en lugar de Docker. Desde la raíz del repo:
+
+```bash
+bash scripts/build.sh
+```
+
+Crea los PDF de ejemplo en `builds/example/out/`. La primera vez tarda más, porque
+descarga LaTeX. Para la tuya, copia `content/example` a `content/private`, que git
+ignora, edita el `cv.json` y ejecuta:
+
+```bash
+bash scripts/build.sh content/private
+```
+
+| Quiero | Está en |
 |---|---|
-| `bash scripts/build.sh content/<persona>` | Genera los `.tex` y compila los PDF en `builds/<persona>/out/`. Sin argumento usa `content/example` |
-| `py -m scripts.render content/<persona>` | Valida el `cv.json` y genera sólo los `.tex`, en `builds/<persona>/` |
-| `py -m scripts.check_all content/<persona>` | Comprueba el ATS de cada PDF ya compilado en `builds/<persona>/out/`: texto, keywords y orden de las secciones. Sale con 1 si alguno falla |
-| `py -m scripts.cli` | Menú: generar tus hojas de vida o adaptar una a una vacante |
-| `py -m scripts.generate_cv content/example --variant es/software-developer --job-file vacante.txt` | Adapta esa variante a la vacante y escribe `builds/example/cv-es-software-developer-vacante.tex` y su `.proposal.json` |
-| `py -m scripts.ats_check <pdf> --lang es --keywords "React,SQL"` | Comprueba un solo PDF: texto legible, keywords y orden de las secciones (títulos de `lang/es.tex`). Con `--sections "A,B"` das los títulos a mano |
-| `py -m unittest discover -s tests` | Corre los tests |
-| `py -m scripts.privacy_check` | Busca correos y teléfonos reales en los archivos que git versiona |
+| Adaptar mi hoja de vida a una vacante | [Referencia: adaptar](docs/referencia.md#adaptar-a-una-vacante) |
+| Saber qué va en cada campo | [Guía: campos](docs/guia.md#qué-significa-cada-campo) |
+| Decidir qué datos poner y cuáles no en Colombia | [Hoja de vida para Colombia](docs/hoja-de-vida-colombia.md) |
+| Ver todos los comandos y la estructura | [Referencia](docs/referencia.md) |
 
-Detalles de la adaptación a una vacante:
-
-- Es opcional y usa Groq. Para activarla copia `.env.example` a `.env` y pon tu
-  `GROQ_API_KEY`.
-- Antes de enviar nada, muestra un aviso y pide confirmar con `s`. Con `--yes` acepta
-  sin preguntar, y sin terminal y sin `--yes` no envía nada.
-- Si no aceptas, no hay clave o Groq falla, adapta en local, sin salir de tu equipo.
-  Si Groq falla, lo marca como `FALLBACK` en la propuesta JSON y en la consola, nunca
-  en el PDF.
-- Puedes dar la vacante con `--job-description "texto"` en lugar de `--job-file`.
-- El comando escribe el `.tex` y la propuesta. Para el PDF:
-  `bash scripts/build.sh builds/<persona>/cv-es-software-developer-vacante.tex`, que lo
-  deja en `builds/<persona>/out/`.
-
-## Tus datos
+<details>
+<summary>Qué pasa con tus datos</summary>
 
 - Sólo `content/private/` queda fuera de git (`.gitignore`). Cualquier otra carpeta de
   `content/` se versiona, así que si guardas tu hoja de vida ahí, la copia del
@@ -85,94 +116,14 @@ Detalles de la adaptación a una vacante:
   de cada experiencia, el cargo, la organización, las fechas y los logros; las
   habilidades; y el texto de la vacante.
 - **A Groq no se envía:** tu nombre, tu teléfono, tu correo ni tu ubicación.
-- Qué datos conviene poner y cuáles no (cédula, foto, edad, estado civil...), con su
-  porqué: [guía de hoja de vida para Colombia](docs/hoja-de-vida-colombia.md).
-
-## Formato de `cv.json`
-
-Un fragmento de `content/example/cv.json`:
-
-```json
-{
-  "person": {
-    "name": "Alex Rivera",
-    "location": {"es": "Medellín, Colombia", "en": "Medellín, Colombia"},
-    "phone": "+00 000 000 0000",
-    "email": "alex@example.com"
-  },
-  "experience": [
-    {
-      "role": {"es": "Desarrolladora de Software", "en": "Software Developer"},
-      "organization": "Freelance",
-      "start": "2023",
-      "end": null,
-      "highlights": {
-        "es": ["Una tienda de ropa perdía pedidos porque los gestionaba por chat; ..."],
-        "en": ["A clothing store was losing orders because it handled them over chat; ..."]
-      }
-    }
-  ],
-  "variants": [
-    {"lang": "es", "profile": "software-developer"},
-    {"lang": "en", "profile": "software-developer"}
-  ]
-}
-```
-
-Cada elemento de `variants` es un PDF: un idioma (`es` o `en`) y un perfil de
-`profiles`. El significado de cada campo, en lenguaje llano, está en la
-[guía](docs/guia.md#qué-significa-cada-campo).
-
-<details>
-<summary>Reglas del formato</summary>
-
-- Campos de primer nivel obligatorios: `person`, `profiles`, `experience`, `skills`,
-  `education` y `variants`. `more` (el pie «Conoce más») es opcional: sin él no sale el
-  pie. Con `more`, `label` y `url` son obligatorios.
-- `experience`, `skills` y `education` pueden ser listas vacías (`[]`): la sección no se
-  imprime. Cada entrada de `education` necesita `details`.
-- Los nombres de `lang` y de perfil sólo admiten `^[a-z0-9-]+$`.
-- Un texto traducible es una cadena (vale para todos los idiomas) o un objeto
-  `{"es": "...", "en": "..."}`. Lo mismo para las listas de `highlights` y `keywords`.
-  Si una variante usa un idioma, todo objeto traducible que use debe tenerlo.
-- `start` y `end` son texto o `null`. `end: null` se muestra como «Presente». Con
-  `start: null` sólo se muestra el fin; con los dos en `null`, sale «Presente».
-- `subtitle` es opcional en `experience` y `education`.
-- `experience[].highlights` debe tener al menos un logro por idioma, y `variants` al
-  menos una variante.
-- El validador junta todos los errores y dice la ruta exacta del campo, por ejemplo
-  `experience[0].highlights.en: falta el texto en 'en' (variante en/software-developer)`.
-- No hace falta escapar `&`, `%`, `$`, `#`, `_` ni otros caracteres especiales de
-  LaTeX: el renderizador lo hace.
-- Las `keywords` de un perfil se buscan en el texto del PDF: si falta una, la
-  comprobación ATS falla. También falla si los títulos de sección no salen en su orden
-  (Perfil, Experiencia, Habilidades, Educación; las secciones vacías no cuentan).
-- Cada idioma necesita su `lang/<idioma>.tex` (hoy `es` y `en`).
 
 </details>
 
-<details>
-<summary>Estructura del repo</summary>
+## Mejóralo
 
-```
-content/example/    cv.json de la persona ficticia
-content/private/    tu hoja de vida real en local; es la única carpeta que git ignora
-docs/               guia.md (paso a paso) y hoja-de-vida-colombia.md
-lang/               es.tex y en.tex: etiquetas de la plantilla («Experiencia», «Presente»)
-styles/             modern.tex: tipografía, color y espaciado
-scripts/            render, build.sh, check_all, ats_check, generate_cv, cli, privacy_check
-prompts/            prompt de sistema y plantilla del prompt de usuario para Groq
-schemas/            esquema de la respuesta esperada de Groq
-tests/              tests de unittest
-assets/             banner.svg, preview-es.png y fonts/ (Liberation Sans)
-specs/              spec, plan y tareas de la fuente única
-.github/workflows/  ci.yml: tests, privacidad, copia-publica, compilación y ATS
-Makefile            atajos: make build PERSON=content/<persona>, make list, make clean
-.env.example        plantilla de variables de Groq
-builds/             salida generada (ignorada por git)
-```
-
-</details>
+Si te trabas en un paso, [cuéntalo en un issue](https://github.com/NeoBmo/Career-kit/issues)
+sin pegar tus datos: saber dónde se atasca alguien es lo que más ayuda ahora. Para
+proponer código, lee [cómo contribuir](CONTRIBUTING.md).
 
 ---
 
