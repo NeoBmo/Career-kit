@@ -8,8 +8,14 @@
       :root { --bg: #141414; --ink: #f2f2f2; --subtle: #a6a6a6; --accent: #6f9ee8; --soft: #20304a; --rule: #3a3a3a; --paper: #1e1e1e; }
     }
     text { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; }
+    /* Entrada, una sola vez: la vacante, la flecha y la hoja de vida. */
+    .job { animation: enter .7s ease-out .3s backwards; }
+    .arrow { stroke-dasharray: 80; animation: draw .5s ease-out 1s backwards; }
+    .cv { animation: enter .7s ease-out 1.4s backwards; }
+    @keyframes enter { from { opacity: 0; transform: translateY(24px); } }
+    @keyframes draw { from { opacity: 0; stroke-dashoffset: 80; } }
     /* Ciclo de 14 s: cada escena se queda 5,6 s y el cambio dura 1,4 s. */
-    .a, .b, .up, .down { animation: 14s ease-in-out infinite; }
+    .a, .b, .up, .down { animation: 14s ease-in-out 2.2s infinite; }
     .b { opacity: 0; }
     .a { animation-name: a; } .b { animation-name: b; }
     .down { animation-name: down; } .up { animation-name: up; }
@@ -17,7 +23,7 @@
     @keyframes b { 0%, 45% { opacity: 0; } 50%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
     @keyframes down { 0%, 40% { opacity: 1; transform: translateY(0); } 45% { opacity: .1; } 50%, 90% { opacity: 1; transform: translateY(84px); } 95% { opacity: .1; } 100% { opacity: 1; transform: translateY(0); } }
     @keyframes up { 0%, 40% { opacity: 1; transform: translateY(0); } 45% { opacity: .1; } 50%, 90% { opacity: 1; transform: translateY(-84px); } 95% { opacity: .1; } 100% { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .a, .b, .up, .down { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .job, .arrow, .cv, .a, .b, .up, .down { animation: none; } }
   </style>
   <rect width="1280" height="400" rx="16" fill="var(--bg)"/>
 
@@ -27,6 +33,7 @@
   <rect x="72" y="298" width="120" height="4" fill="var(--accent)"/>
 
   <!-- Vacante: cambia de Frontend a Datos -->
+  <g class="job">
   <rect x="560" y="112" width="250" height="176" rx="10" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
   <text x="584" y="152" fill="var(--subtle)" font-size="18">Vacante</text>
   <g class="a">
@@ -39,9 +46,11 @@
     <rect x="584" y="224" width="68" height="36" rx="18" fill="var(--soft)"/><text x="618" y="248" text-anchor="middle" fill="var(--accent)" font-size="18">SQL</text>
     <rect x="662" y="224" width="92" height="36" rx="18" fill="var(--soft)"/><text x="708" y="248" text-anchor="middle" fill="var(--accent)" font-size="18">Python</text>
   </g>
-  <path d="M822 200 H872 M862 190 L872 200 L862 210" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path class="arrow" d="M822 200 H872 M862 190 L872 200 L862 210" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- Hoja de vida: los dos bloques intercambian su lugar -->
+  <g class="cv">
   <rect x="890" y="32" width="318" height="336" rx="6" fill="var(--paper)" stroke="var(--rule)" stroke-width="2"/>
   <rect x="914" y="58" width="150" height="14" rx="2" fill="var(--ink)"/>
   <rect x="914" y="82" width="96" height="7" rx="2" fill="var(--accent)"/>
@@ -60,4 +69,5 @@
   </g>
   <rect x="914" y="322" width="270" height="2" fill="var(--rule)"/>
   <rect x="914" y="338" width="176" height="6" rx="2" fill="var(--rule)"/>
+  </g>
 </svg>
